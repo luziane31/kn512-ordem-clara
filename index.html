@@ -1,1 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silva Tech Systems — Dra. Tech | Edge AI &amp; Tecnologia Assistiva</title>
+  <meta name="description" content="Silva Tech Systems — Arquiteturas proprietárias de Inteligência Artificial de Borda (KN512), Tecnologia Assistiva (Ordem Clara) e Pesquisa Independente por Luziane Aparecida da Silva (Dra. Tech)." />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #101521;
+      --surface-alt: #161d2e;
+      --text: #f3f6fc;
+      --muted: #b6c2d9;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --border: #26324b;
+      --focus: #facc15;
+      --ok: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 10px;
+      background: var(--focus);
+      color: #000;
+      padding: 10px 16px;
+      font-weight: 700;
+      z-index: 1000;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 9, 14, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.12rem;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041019;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-strong);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 780px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .tag-ok {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .meta-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .meta-box p {
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .ethics-banner {
+      background: #1a1216;
+      border: 1px solid #5c2334;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+
+    .ethics-banner strong {
+      color: #fda4af;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .info-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--focus);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .info-banner strong {
+      color: var(--focus);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 640px;
+      background: var(--surface);
+      padding: 26px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    footer {
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio">SILVA TECH <span>SYSTEMS</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#tecnologias">Tecnologias</a></li>
+          <li><a href="#prototipos">Protótipos (6)</a></li>
+          <li><a href="#instrucoes">Instruções de Uso</a></li>
+          <li><a href="#licenciamento">Licenciamento</a></li>
+          <li><a href="#autoria">Autoria &amp; ORCID</a></li>
+          <li><a href="#contato">Contato B2B</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section id="inicio" class="hero">
+      <div class="container">
+        <span class="badge">Offline-First Edge AI · Tecnologia Assistiva · P&amp;D Independente</span>
+        <h1>Inteligência Artificial de Borda Determinística e Soluções Assistivas Não Invasivas</h1>
+        <p>
+          A <strong>Silva Tech Systems</strong> desenvolve arquiteturas proprietárias de processamento local de baixo consumo (<strong>KN512</strong>) e plataformas assistivas orientadas por voz e visão computacional (<strong>Ordem Clara</strong>), projetadas para operar com autonomia total, privacidade absoluta e zero dependência de nuvem.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#contato">Solicitar One-Pager &amp; NDA</a>
+          <a class="btn btn-secondary" href="#prototipos">Ver Protótipos Funcionais</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologias">
+      <div class="container">
+        <h2>Portfólio Tecnológico</h2>
+        <p class="section-lead">
+          Sistemas validados em protótipos funcionais, estruturados para integração B2B via bibliotecas compiladas ou APIs dedicadas, mantendo o núcleo algorítmico protegido sob segredo industrial.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>KN512 — Motor Neural de Borda</h3>
+              <p>
+                Arquitetura neural e espectral determinística configurada com 512 nós base e 120 camadas de processamento, projetada para execução 100% offline em hardware convencional ou embarcado.
+              </p>
+            </div>
+            <ul>
+              <li>Zero telemetria e soberania total de dados locais</li>
+              <li>Análise preditiva e espectral em tempo real</li>
+              <li>Assinatura criptográfica de integridade auditável</li>
+              <li>Aplicável em indústria, IoT, saúde e sistemas críticos</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Ordem Clara — IA Assistiva</h3>
+              <p>
+                Plataforma assistiva multimodal (voz e visão computacional adaptativa) acoplada ao núcleo KN512, criada para promover autonomia diária a pessoas com deficiência visual.
+              </p>
+            </div>
+            <ul>
+              <li>Interação voice-first com controle anti-loop</li>
+              <li>Navegação guiada por rotas com alerta de obstáculos no trajeto</li>
+              <li>Operação offline-first para ambientes sem conectividade</li>
+              <li>Disponível para licenciamento em acessibilidade corporativa</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Arquitetura QNI &amp; Framework Silva-Tech</h3>
+              <p>
+                Linha de investigação teórica e computacional independente voltada à modelagem de sistemas complexos, coerência matricial e estudos conceituais em materiais magnéticos multicamadas.
+              </p>
+            </div>
+            <ul>
+              <li>Modelagem dinâmica orientada pela seta do tempo para frente</li>
+              <li>Registros públicos de anterioridade no Zenodo e OpenAIRE</li>
+              <li>Separação rigorosa entre camada pública e núcleo proprietário</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototipos">
+      <div class="container">
+        <h2>Protótipos Funcionais Disponíveis (Base44)</h2>
+        <p class="section-lead">
+          Acesso aos 6 protótipos funcionais para demonstração e avaliação técnica. Antes de abrir, confira as <a href="#instrucoes">Instruções de Uso por dispositivo</a>.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 01 · Funcional</span>
+              <h3>Ordem Clara / Núcleo Interativo</h3>
+              <p>Demonstração funcional da arquitetura cognitiva e assistiva em ambiente Web App.</p>
+            </div>
+            <a href="https://room-craft-ai-copy-2de0af35.base44.app" target="_blank" rel="noopener noreferrer">Abrir Protótipo 01</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 02 · Funcional</span>
+              <h3>Protótipo Base44 — 02</h3>
+              <p>Ambiente funcional de demonstração da arquitetura KN512 / Silva Tech Systems.</p>
+            </div>
+            <a href="LINK_PROTOTIPO_2" target="_blank" rel="noopener noreferrer">Abrir Protótipo 02</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 03 · Funcional</span>
+              <h3>Protótipo Base44 — 03</h3>
+              <p>Ambiente funcional de demonstração de fluxo assistivo e resposta em tempo real.</p>
+            </div>
+            <a href="LINK_PROTOTIPO_3" target="_blank" rel="noopener noreferrer">Abrir Protótipo 03</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 04 · Funcional</span>
+              <h3>Protótipo Base44 — 04</h3>
+              <p>Ambiente funcional de validação de módulos e adaptação de interface.</p>
+            </div>
+            <a href="LINK_PROTOTIPO_4" target="_blank" rel="noopener noreferrer">Abrir Protótipo 04</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 05 · Funcional</span>
+              <h3>Protótipo Base44 — 05</h3>
+              <p>Ambiente funcional de integração lógica e processamento operacional.</p>
+            </div>
+            <a href="LINK_PROTOTIPO_5" target="_blank" rel="noopener noreferrer">Abrir Protótipo 05</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 06 · Funcional</span>
+              <h3>Protótipo Base44 — 06</h3>
+              <p>Ambiente funcional complementar para avaliação de caso de uso e licenciamento.</p>
+            </div>
+            <a href="LINK_PROTOTIPO_6" target="_blank" rel="noopener noreferrer">Abrir Protótipo 06</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instrucoes">
+      <div class="container">
+        <h2>Instruções para Quem For Abrir os Protótipos (Web App)</h2>
+        <p class="section-lead">
+          Orientações essenciais para avaliadores, parceiros e empresas durante o teste dos Web Apps no navegador.
+        </p>
+
+        <div class="info-banner" role="note">
+          <strong>Execução Local / Edge e Interpretação do Sistema</strong>
+          Os protótipos funcionam como Web Apps com processamento local no dispositivo do usuário, sem dependência de servidor pesado contínuo nem envio indevido de dados. Se algum recurso de áudio, câmera ou sensores parecer bloqueado, ajuste as permissões do navegador antes de concluir sua avaliação.
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>iPhone / iPad (Safari — iOS)</h3>
+            </div>
+            <ul>
+              <li>Abra o link diretamente no <strong>Safari</strong> (evite navegadores internos de apps que restringem sensores).</li>
+              <li>Toque no botão de ajustes da página na barra de endereço → <strong>Ajustes do Site</strong>.</li>
+              <li>Permita <strong>Câmera</strong> e <strong>Microfone</strong> quando o módulo solicitar entrada.</li>
+              <li>Desative o Modo de Pouca Energia se notar redução de desempenho durante o teste.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Android (Google Chrome)</h3>
+            </div>
+            <ul>
+              <li>Se abrir dentro de outro aplicativo, toque nos <strong>três pontos (⋮)</strong> → <strong>Abrir no Chrome</strong>.</li>
+              <li>Toque no ícone ao lado da URL → <strong>Permissões</strong> e libere áudio/câmera/sensores conforme o protótipo.</li>
+              <li>Recarregue a página após alterar permissões para que o motor local inicie limpo.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Computador / Notebook</h3>
+            </div>
+            <ul>
+              <li>Use navegador atualizado (Chrome, Edge ou Firefox) com JavaScript habilitado.</li>
+              <li>Confirme o pedido de permissão de mídia/hardware no topo do navegador ao iniciar a interação.</li>
+              <li>O código-fonte matriz e os pesos proprietários permanecem protegidos; o teste avalia o comportamento funcional.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="licenciamento">
+      <div class="container">
+        <h2>Modelos de Licenciamento e Parceria</h2>
+        <p class="section-lead">
+          A contratação e o licenciamento comercial são realizados diretamente pela autora e titular dos direitos de propriedade intelectual como <strong>Pessoa Física (CPF)</strong>, com respaldo da Lei de Software (Lei nº 9.609/1998) e da Lei de Direitos Autorais (Lei nº 9.610/1998).
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>1. Licenciamento Híbrido</h3>
+            <p>
+              Outorga de licença comercial (não exclusiva ou exclusiva por vertical de mercado) combinando taxa inicial de acesso/implantação com royalties recorrentes sobre uso ou volume embarcado.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Integração &amp; Adaptação</h3>
+            <p>
+              Adaptação arquitetural sob medida do motor KN512 ou do pacote completo de acessibilidade Ordem Clara ao ambiente de software ou hardware da empresa parceira.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Protocolo de Avaliação (NDA)</h3>
+            <p>
+              O envio de documentação técnica aprofundada e demonstrações em ambiente controlado ocorre exclusivamente após assinatura de Acordo de Confidencialidade (NDA) mútuo.
+            </p>
+          </div>
+        </div>
+
+        <div class="ethics-banner" role="note">
+          <strong>Cláusula Ética e Restrição de Uso</strong>
+          Todas as tecnologias da Silva Tech Systems destinam-se estritamente a aplicações civis, industriais, científicas e assistivas. É terminantemente proibido o uso, integração ou derivação em sistemas militares, bélicos, armamentos ou vigilância hostil.
+        </div>
+      </div>
+    </section>
+
+    <section id="autoria">
+      <div class="container">
+        <h2>Autoria e Registro Público</h2>
+        <p class="section-lead">
+          Pesquisa independente e desenvolvimento arquitetural conduzidos por <strong>Luziane Aparecida da Silva (Dra. Tech)</strong>, com anterioridade temporal catalogada em repositórios científicos internacionais.
+        </p>
+
+        <div class="meta-box">
+          <p><strong>Autora e Titular de PI:</strong> Luziane Aparecida da Silva (Dra. Tech)</p>
+          <p><strong>ORCID iD:</strong> <a href="https://orcid.org/0009-0009-6118-9699" target="_blank" rel="noopener noreferrer">0009-0009-6118-9699</a></p>
+          <p><strong>Indexação Pública:</strong> Zenodo &amp; OpenAIRE (Camada 1 — Resumos Públicos e Prioridade Temporal)</p>
+          <p><strong>Modalidade Jurídica:</strong> Titularidade Individual (Pessoa Física / CPF) — Maravilhas, Minas Gerais, Brasil</p>
+          <p><strong>E-mail Comercial:</strong> <a href="mailto:silvatechsystems@gmail.com">silvatechsystems@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2>Contato para Licenciamento e Scouting</h2>
+        <p class="section-lead">
+          Para solicitar o One-Pager Executivo do setor correspondente ou iniciar o protocolo de NDA, envie uma mensagem especificando a área de aplicação pretendida.
+        </p>
+
+        <form onsubmit="enviarContato(event)">
+          <div>
+            <label for="nome">Nome / Empresa</label>
+            <input id="nome" name="nome" type="text" required placeholder="Ex.: Maria Silva — Empresa Tech Ltda." />
+          </div>
+          <div>
+            <label for="email">E-mail corporativo</label>
+            <input id="email" name="email" type="email" required placeholder="contato@empresa.com.br" />
+          </div>
+          <div>
+            <label for="interesse">Tecnologia / Setor de Interesse</label>
+            <select id="interesse" name="interesse">
+              <option value="KN512 — Edge AI &amp; Indústria">KN512 — Edge AI, Indústria &amp; IoT</option>
+              <option value="Ordem Clara — Tecnologia Assistiva">Ordem Clara — Acessibilidade &amp; Tecnologia Assistiva</option>
+              <option value="Licenciamento Híbrido / White-Label">Licenciamento Híbrido / White-Label</option>
+              <option value="Pesquisa &amp; Open Innovation">Pesquisa &amp; Open Innovation</option>
+            </select>
+          </div>
+          <div>
+            <label for="mensagem">Escopo da Aplicação</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva brevemente o caso de uso civil/comercial pretendido."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Preparar Solicitação por E-mail</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Silva Tech Systems</strong> — Todos os direitos reservados © 2026 Luziane Aparecida da Silva (Dra. Tech).
+      </div>
+      <div>
+        ORCID: 0009-0009-6118-9699 · <a href="mailto:silvatechsystems@gmail.com">silvatechsystems@gmail.com</a> · Uso exclusivamente civil e ético.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function enviarContato(event) {
+      event.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const interesse = document.getElementById("interesse").value;
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      const assunto = encodeURIComponent("[Silva Tech Systems] Interesse em Licenciamento — " + interesse);
+      const corpo = encodeURIComponent(
+        "Nome/Empresa: " + nome + "\n" +
+        "E-mail de retorno: " + email + "\n" +
+        "Área de interesse: " + interesse + "\n\n" +
+        "Escopo:\n" + mensagem + "\n\n" +
+        "--- Solicitação enviada via portal oficial Silva Tech Systems (ORCID 0009-0009-6118-9699) ---"
+      );
+
+      window.location.href = "mailto:silvatechsystems@gmail.com?subject=" + assunto + "&body=" + corpo;
+    }
+  </script>
+</body>
+</html>
+
 
