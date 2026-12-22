@@ -472,6 +472,12 @@
       font-family: inherit;
     }
 
+    .form-status {
+      font-size: 0.94rem;
+      color: var(--ok);
+      min-height: 1.4em;
+    }
+
     footer {
       padding: 36px 0;
       color: var(--muted);
@@ -526,7 +532,7 @@
         <ul class="nav-links">
           <li><a href="#tecnologias">Tecnologias</a></li>
           <li><a href="#ordem-clara">Ordem Clara</a></li>
-          <li><a href="#prototipos">Protótipos (6)</a></li>
+          <li><a href="#prototipos">Protótipos (7)</a></li>
           <li><a href="#precificacao">Precificação (NDA)</a></li>
           <li><a href="#instrucoes">Instruções</a></li>
           <li><a href="#autoria">Autoria</a></li>
@@ -692,9 +698,9 @@
 
     <section id="prototipos">
       <div class="container">
-        <h2>Protótipos Funcionais Disponíveis (Base44)</h2>
+        <h2>Protótipos Funcionais Disponíveis</h2>
         <p class="section-lead">
-          Acesso aos 6 protótipos funcionais para demonstração e avaliação técnica. Antes de abrir, confira as <a href="#instrucoes">Instruções de Uso por dispositivo</a>.
+          Acesso aos 7 protótipos funcionais para demonstração e avaliação técnica. Antes de abrir, confira as <a href="#instrucoes">Instruções de Uso por dispositivo</a>.
         </p>
 
         <div class="grid">
@@ -750,6 +756,16 @@
               <p>Ambiente funcional complementar para avaliação de caso de uso e licenciamento.</p>
             </div>
             <a href="LINK_PROTOTIPO_6" target="_blank" rel="noopener noreferrer">Abrir Protótipo 06</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag-ok">Protótipo 07 · Offline HTML</span>
+              <h3>Ordem Clara v2.47 — KN512</h3>
+              <p>Arquivo único offline-first sem servidor, com voz, rotas, memória local da empresa em JSON, aprendizado local e modo híbrido BYOK opcional.</p>
+            </div>
+            <!-- Ajuste o href abaixo caso hospede o arquivo em outro caminho ou URL -->
+            <a href="ordem-clara-v2.47.html" target="_blank" rel="noopener noreferrer">Abrir Protótipo 07 (v2.47)</a>
           </article>
         </div>
       </div>
@@ -922,4 +938,42 @@
           </div>
           <div>
             <label for="mensagem">Escopo da Aplicação</label>
-            <textarea id="mensagem" name="mensagem"
+            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva o cenário de uso, volume estimado ou interesse em licença piloto / NDA."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Preparar Solicitação por E-mail</button>
+          <div id="formStatus" class="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>SILVA-TECH SYSTEMS — Luziane Aparecida da Silva (Dra. Tech) · ORCID 0009-0009-6118-9699</div>
+      <div>Uso estritamente civil · Proibido uso bélico ou militar</div>
+    </div>
+  </footer>
+
+  <script>
+    function enviarContato(event) {
+      event.preventDefault();
+      var nome = document.getElementById("nome").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var interesse = document.getElementById("interesse").value.trim();
+      var mensagem = document.getElementById("mensagem").value.trim();
+      var statusEl = document.getElementById("formStatus");
+
+      var assunto = encodeURIComponent("Solicitação NDA / Licenciamento — " + interesse);
+      var corpo = encodeURIComponent(
+        "Nome / Empresa: " + nome + "\n" +
+        "E-mail: " + email + "\n" +
+        "Interesse: " + interesse + "\n\n" +
+        "Escopo:\n" + mensagem
+      );
+
+      statusEl.textContent = "Abrindo seu cliente de e-mail para silvatechsystems@gmail.com...";
+      window.location.href = "mailto:silvatechsystems@gmail.com?subject=" + assunto + "&body=" + corpo;
+    }
+  </script>
+</body>
+</html>
