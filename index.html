@@ -243,6 +243,11 @@
       background: var(--surface-alt);
     }
 
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
     .hero-emblem {
       background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(10, 10, 10, 0.92) 72%);
       border: 1px solid var(--border);
@@ -273,6 +278,31 @@
       letter-spacing: 0.4px;
     }
 
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+    }
+
+    .kpi-box span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
     section {
       padding: 56px 0;
       border-bottom: 1px solid var(--border);
@@ -285,10 +315,15 @@
       color: var(--gold-light);
     }
 
+    h3 {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
     .section-lead {
       color: var(--muted);
       margin-bottom: 30px;
-      max-width: 800px;
+      max-width: 820px;
     }
 
     .grid {
@@ -314,9 +349,7 @@
     }
 
     .card h3 {
-      font-size: 1.2rem;
       margin-bottom: 10px;
-      color: var(--gold);
     }
 
     .card p {
@@ -359,6 +392,161 @@
       border-radius: 999px;
       margin-bottom: 10px;
       width: fit-content;
+    }
+
+    /* Arquitetura KN512 Interativa */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, #D4AF37, #F3E5AB);
+      color: #0A0A0A;
+      border-color: var(--gold-light);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .layer-stack {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .layer-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .layer-code {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    th {
+      color: var(--gold-light);
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .step-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-btn {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .step-btn.active {
+      border-color: var(--gold-light);
+      background: var(--surface-alt);
+      color: var(--gold-light);
+    }
+
+    .io-box {
+      background: #090909;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      white-space: pre-wrap;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .check-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .check-group h4 {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: auto;
+      margin-top: 3px;
+      flex-shrink: 0;
     }
 
     /* Vitrine dos Módulos Assistivos (Ordem Clara) */
@@ -498,7 +686,6 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#inicio">
-        <!-- Logo vetorial S em rede de nós (pode ser substituída por <img src="logo-silva-tech.webp" alt="Silva-Tech Systems" />) -->
         <svg class="brand-icon" viewBox="0 0 100 110" aria-hidden="true">
           <g stroke="#D4AF37" stroke-width="2.2" fill="none" stroke-linecap="round">
             <polyline points="72,22 50,12 28,22 24,42 50,55 76,68 72,88 50,98 28,88" />
@@ -530,11 +717,11 @@
 
       <nav aria-label="Navegação principal">
         <ul class="nav-links">
+          <li><a href="#arquitetura-kn512">Arquitetura KN512</a></li>
           <li><a href="#tecnologias">Tecnologias</a></li>
           <li><a href="#ordem-clara">Ordem Clara</a></li>
           <li><a href="#prototipos">Protótipos (7)</a></li>
-          <li><a href="#precificacao">Precificação (NDA)</a></li>
-          <li><a href="#instrucoes">Instruções</a></li>
+          <li><a href="#precificacao">Planos &amp; NDA</a></li>
           <li><a href="#autoria">Autoria</a></li>
           <li><a href="#contato">Contato B2B</a></li>
         </ul>
@@ -546,15 +733,34 @@
     <section id="inicio" class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Offline-First Edge AI · Arquitetura KN512 · Tecnologia Assistiva</span>
+          <span class="badge">Offline-First Edge AI · Arquitetura KN512 · 7 Protótipos · Trial 7 Dias</span>
           <h1>Inteligência Artificial de Borda Determinística e Sistemas Cognitivos</h1>
           <p>
-            A <strong>Silva-Tech Systems</strong> desenvolve arquiteturas proprietárias de processamento local de baixo consumo (<strong>KN512</strong>) e plataformas assistivas orientadas por voz e visão computacional (<strong>Ordem Clara</strong>), projetadas para operar com autonomia total, privacidade absoluta e zero dependência de nuvem.
+            A <strong>Silva-Tech Systems</strong> desenvolve arquiteturas proprietárias de execução local preditiva (<strong>KN512</strong>) e plataformas assistivas orientadas por voz e visão computacional (<strong>Ordem Clara</strong>), estruturadas em 4 camadas, memória local particionada, fluxo comercial de 7 dias de avaliação e 3 planos + anual/royalties.
           </p>
           <div class="cta-group">
-            <a class="btn btn-primary" href="#contato">Solicitar Proposta &amp; NDA</a>
-            <a class="btn btn-secondary" href="#precificacao">Ver Modelo de Precificação</a>
-            <a class="btn btn-secondary" href="#prototipos">Abrir Protótipos</a>
+            <a class="btn btn-primary" href="#arquitetura-kn512">Explorar Arquitetura KN512</a>
+            <a class="btn btn-secondary" href="#precificacao">Ver Planos &amp; NDA</a>
+            <a class="btn btn-secondary" href="#prototipos">Abrir Protótipos (7)</a>
+          </div>
+
+          <div class="kpi-strip" aria-label="Resumo operacional KN512">
+            <div class="kpi-box">
+              <strong>4 Camadas</strong>
+              <span>L1 Interface/Voz · L2 Núcleo · L3 Memória · L4 Acesso</span>
+            </div>
+            <div class="kpi-box">
+              <strong>7 Protótipos</strong>
+              <span>P1–P7 acoplados sem alterar o núcleo KN512 puro</span>
+            </div>
+            <div class="kpi-box">
+              <strong>7 Dias Trial</strong>
+              <span>Avaliação KN512 puro antes da escolha de plano</span>
+            </div>
+            <div class="kpi-box">
+              <strong>3 + Anual</strong>
+              <span>Básico, Intermediário e Avançado (anual/royalties)</span>
+            </div>
           </div>
         </div>
 
@@ -592,8 +798,271 @@
             </g>
           </svg>
           <div class="emblem-title">SILVA-TECH SYSTEMS</div>
-          <div class="emblem-sub">Arquitetura KN512 &amp; Sistemas Cognitivos</div>
+          <div class="emblem-sub">KN512 · 4 Camadas · 7 Protótipos</div>
         </aside>
+      </div>
+    </section>
+
+    <section id="arquitetura-kn512">
+      <div class="container">
+        <h2>Arquitetura KN512 no Novo Aplicativo</h2>
+        <p class="section-lead">
+          Visão modular da execução local e preditiva do KN512: cada camada conversa apenas com a camada vizinha por contrato definido, mantendo o núcleo estável enquanto voz, protótipos e controle de acesso evoluem.
+        </p>
+
+        <div class="tab-bar" role="tablist" aria-label="Seções da Arquitetura KN512">
+          <button type="button" class="tab-btn" role="tab" id="tab-camadas" aria-selected="true" onclick="switchTab('camadas')">01 Camadas &amp; Memória</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-fluxo" aria-selected="false" onclick="switchTab('fluxo')">02 Fluxo (6 Etapas)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-extensoes" aria-selected="false" onclick="switchTab('extensoes')">03 Extensões (P1–P7)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-checklist" aria-selected="false" onclick="switchTab('checklist')">04 Checklist &amp; Matriz</button>
+        </div>
+
+        <!-- ABA 01: CAMADAS -->
+        <div id="panel-camadas" class="panel active" role="tabpanel" aria-labelledby="tab-camadas">
+          <h3>Visão Geral da Arquitetura em 4 Camadas</h3>
+          <p class="section-lead" style="margin-bottom:16px;">
+            Processamento local e preditivo sem dependência constante de serviços externos, com fallback controlado e memória local particionada.
+          </p>
+
+          <div class="layer-stack">
+            <div class="layer-item">
+              <div class="layer-code">L1 · INTERFACE &amp; VOZ</div>
+              <p style="color:var(--muted); margin-top:4px;">Ponto de contato com o usuário — texto, voz e slot preparado para evolução modular.</p>
+            </div>
+            <div class="layer-item">
+              <div class="layer-code">L2 · NÚCLEO KN512</div>
+              <p style="color:var(--muted); margin-top:4px;">Execução local e preditiva: organiza entrada atual + memória relevante + estado do usuário, prediz intenção, monta resposta consistente entre sessões e aplica fallback seguro em falha interna.</p>
+            </div>
+            <div class="layer-item">
+              <div class="layer-code">L3 · MEMÓRIA LOCAL (HTML / ARMAZENAMENTO LOCAL)</div>
+              <p style="color:var(--muted); margin-top:4px;">Persistência de histórico, estado do usuário e continuidade entre sessões, acessada via API de Memória Local e validada pela Camada de Acesso antes de liberar recursos por plano.</p>
+            </div>
+            <div class="layer-item">
+              <div class="layer-code">L4 · PROTÓTIPOS, ACESSO &amp; LICENCIAMENTO</div>
+              <p style="color:var(--muted); margin-top:4px;">Integração com os 7 protótipos do site institucional e controle de trial, plano e liberação de acesso.</p>
+            </div>
+          </div>
+
+          <h4>Separação de Memória, Configurações, Sessão e Licença</h4>
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Partição</th>
+                  <th>Prefixo</th>
+                  <th>Conteúdo</th>
+                  <th>Duração</th>
+                  <th>Regra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Memória / estado local</td>
+                  <td><code>kn512.mem.*</code></td>
+                  <td>Histórico de interações, estado do usuário, contexto</td>
+                  <td>Persistente entre sessões</td>
+                  <td>Somente o Núcleo grava</td>
+                </tr>
+                <tr>
+                  <td>Configurações do app</td>
+                  <td><code>kn512.cfg.*</code></td>
+                  <td>Voz, idioma, tema, protótipos habilitados</td>
+                  <td>Persistente até reset manual</td>
+                  <td>Alterável pelo usuário</td>
+                </tr>
+                <tr>
+                  <td>Dados de sessão</td>
+                  <td><code>kn512.ses.*</code></td>
+                  <td>Estado de tela, entrada atual, tokens voláteis</td>
+                  <td>Apagado ao fim da sessão</td>
+                  <td>Nunca vira histórico sem gravação explícita</td>
+                </tr>
+                <tr>
+                  <td>Licença / permissão</td>
+                  <td><code>kn512.lic.*</code></td>
+                  <td>Início do trial, plano, liberação manual</td>
+                  <td>Persistente, validado a cada execução</td>
+                  <td>Somente a Camada de Acesso grava</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ABA 02: FLUXO -->
+        <div id="panel-fluxo" class="panel" role="tabpanel" aria-labelledby="tab-fluxo">
+          <h3>Fluxo de Dados e Execução (6 Etapas)</h3>
+          <p class="section-lead" style="margin-bottom:16px;">
+            Selecione uma etapa para inspecionar entrada, processamento e saída, incluindo o <strong>gate de permissão em dois pontos</strong> (chegagem rápida após entrada antes da etapa 2 e verificação completa após a etapa 6).
+          </p>
+
+          <div class="step-selector" id="stepButtons">
+            <button type="button" class="step-btn active" onclick="selectStep(0)"><strong>01</strong> · Entrada (L1)</button>
+            <button type="button" class="step-btn" onclick="selectStep(1)"><strong>02</strong> · Memória Local (L3)</button>
+            <button type="button" class="step-btn" onclick="selectStep(2)"><strong>03</strong> · Núcleo KN512 (L2)</button>
+            <button type="button" class="step-btn" onclick="selectStep(3)"><strong>04</strong> · Atualiza Memória (L3)</button>
+            <button type="button" class="step-btn" onclick="selectStep(4)"><strong>05</strong> · Voz e Tela (L1)</button>
+            <button type="button" class="step-btn" onclick="selectStep(5)"><strong>06</strong> · Plano / Acesso (L4)</button>
+          </div>
+
+          <div id="stepDetailBox" class="layer-item"></div>
+
+          <div class="cta-group" style="margin-top:14px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevStep()">Anterior</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="nextStep()">Próxima &gt;</button>
+          </div>
+
+          <div class="info-banner" style="margin-top:20px; margin-bottom:0;" role="note">
+            <strong>Gate de Permissão em Dois Pontos</strong>
+            Além da etapa 6, a Camada de Acesso faz uma checagem rápida logo após a entrada (antes da etapa 2). Se o trial expirou ou o plano não cobre o recurso pedido, o Núcleo não processa a solicitação completa e a interface apresenta as opções de plano — mantendo a memória do usuário preservada.
+          </div>
+        </div>
+
+        <!-- ABA 03: EXTENSÕES -->
+        <div id="panel-extensoes" class="panel" role="tabpanel" aria-labelledby="tab-extensoes">
+          <h3>Pontos de Extensão Futuros &amp; Garantias de Não-Quebra</h3>
+          <p class="section-lead" style="margin-bottom:18px;">
+            Novos canais e módulos entram por contratos previstos enquanto o núcleo KN512 permanece intacto.
+          </p>
+
+          <div class="grid">
+            <article class="card">
+              <div>
+                <span class="tag-nda">EXT-01 · Planejado — não ativo</span>
+                <h3>Câmera para Vendas e Demonstrações Enterprise</h3>
+                <p>Acopla a câmera como canal de entrada no slot reservado da Camada de Interface para demonstrações corporativas.</p>
+                <ul>
+                  <li>Adaptador normalizado (<code>canal, conteúdo, timestamp</code>)</li>
+                  <li>Permissão explícita com indicador visível e opção de desligar</li>
+                  <li>Processamento local de quadros enviando apenas descritores ao Núcleo</li>
+                  <li>Liberado apenas via Camada de Acesso para plano Avançado/enterprise</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <div>
+                <span class="tag-ok">EXT-02 · Arquitetura modular</span>
+                <h3>Escalar o KN512 Puro com os 7 Protótipos (P1–P7)</h3>
+                <p>Cada protótipo conecta-se ao KN512 puro como módulo registrado, com contrato e versão próprios, sem alterar o núcleo comum.</p>
+                <div class="cta-group" style="margin-bottom:14px;">
+                  <span class="badge" style="margin:0;">KN512</span>
+                  <span class="badge" style="margin:0;">P1</span>
+                  <span class="badge" style="margin:0;">P2</span>
+                  <span class="badge" style="margin:0;">P3</span>
+                  <span class="badge" style="margin:0;">P4</span>
+                  <span class="badge" style="margin:0;">P5</span>
+                  <span class="badge" style="margin:0;">P6</span>
+                  <span class="badge" style="margin:0;">P7</span>
+                </div>
+                <ul>
+                  <li>Registro de protótipos (P1–P7), versão, recursos e plano mínimo</li>
+                  <li>Contrato único de integração entre KN512 puro e cada protótipo</li>
+                  <li>Namespace isolado por protótipo (<code>kn512.mem.p3.*</code>)</li>
+                  <li>Ativação gradual com testes de regressão do núcleo</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ABA 04: CHECKLIST & MATRIZ -->
+        <div id="panel-checklist" class="panel" role="tabpanel" aria-labelledby="tab-checklist">
+          <h3>Checklist Técnico de Implementação &amp; Matriz de Planos</h3>
+          <p class="section-lead" style="margin-bottom:14px;">
+            Progresso salvo localmente neste navegador (<strong id="checklistSummary">0 / 16 itens (0%)</strong>).
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetChecklist()">Reiniciar checklist</button>
+
+          <div class="checklist-grid" id="checklistContainer">
+            <div class="check-group">
+              <h4>Memória Local &amp; Voz</h4>
+              <label class="check-label"><input type="checkbox" data-chk="m1" onchange="updateChecklist()" /> Dados de memória, configurações e sessão em partições separadas</label>
+              <label class="check-label"><input type="checkbox" data-chk="m2" onchange="updateChecklist()" /> Histórico permanece após recarregar a página e reabrir o app</label>
+              <label class="check-label"><input type="checkbox" data-chk="m3" onchange="updateChecklist()" /> Entrada por voz transcreve comandos em português</label>
+              <label class="check-label"><input type="checkbox" data-chk="m4" onchange="updateChecklist()" /> Microfone negado faz fallback para texto sem erro</label>
+            </div>
+
+            <div class="check-group">
+              <h4>Estabilidade &amp; Trial de 7 Dias</h4>
+              <label class="check-label"><input type="checkbox" data-chk="e1" onchange="updateChecklist()" /> Mesma entrada com mesmo contexto gera resposta consistente</label>
+              <label class="check-label"><input type="checkbox" data-chk="e2" onchange="updateChecklist()" /> Funciona sem conexão externa (modo offline)</label>
+              <label class="check-label"><input type="checkbox" data-chk="t1" onchange="updateChecklist()" /> Data de início do trial registrada no 1º uso sem reiniciar ao limpar</label>
+              <label class="check-label"><input type="checkbox" data-chk="t2" onchange="updateChecklist()" /> No 8º dia, recursos pagos bloqueiam com convite para escolher plano</label>
+            </div>
+
+            <div class="check-group">
+              <h4>Tiers &amp; Liberação de Acesso</h4>
+              <label class="check-label"><input type="checkbox" data-chk="p1" onchange="updateChecklist()" /> Cada camada libera somente os recursos definidos na matriz de planos</label>
+              <label class="check-label"><input type="checkbox" data-chk="p2" onchange="updateChecklist()" /> Upgrade libera recursos imediatamente sem perder memória</label>
+              <label class="check-label"><input type="checkbox" data-chk="p3" onchange="updateChecklist()" /> Downgrade bloqueia recursos excedentes mantendo os dados</label>
+              <label class="check-label"><input type="checkbox" data-chk="p4" onchange="updateChecklist()" /> Plano anual / royalties reconhecido com vigência correta</label>
+            </div>
+
+            <div class="check-group">
+              <h4>Auditoria &amp; Governança</h4>
+              <label class="check-label"><input type="checkbox" data-chk="a1" onchange="updateChecklist()" /> Liberação automática após confirmação de assinatura</label>
+              <label class="check-label"><input type="checkbox" data-chk="a2" onchange="updateChecklist()" /> Liberação manual pelo operador Silva-Tech com validade definida</label>
+              <label class="check-label"><input type="checkbox" data-chk="a3" onchange="updateChecklist()" /> Revogação de acesso bloqueia recursos na próxima execução</label>
+              <label class="check-label"><input type="checkbox" data-chk="a4" onchange="updateChecklist()" /> Toda liberação, extensão ou revogação fica registrada para auditoria</label>
+            </div>
+          </div>
+
+          <h4 style="margin-top:26px;">Matriz de Planos e Liberação de Acesso</h4>
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plano</th>
+                  <th>Período</th>
+                  <th>Acesso</th>
+                  <th>Protótipos</th>
+                  <th>Voz</th>
+                  <th>Câmera</th>
+                  <th>Liberação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Trial</strong></td>
+                  <td>7 dias</td>
+                  <td>Avaliação completa do KN512 puro</td>
+                  <td>Demonstração</td>
+                  <td>Sim</td>
+                  <td>Não</td>
+                  <td>Automática no 1º uso</td>
+                </tr>
+                <tr>
+                  <td><strong>Básico</strong></td>
+                  <td>Mensal</td>
+                  <td>KN512 puro</td>
+                  <td>Acesso inicial</td>
+                  <td>Sim</td>
+                  <td>Não</td>
+                  <td>Automática / manual</td>
+                </tr>
+                <tr>
+                  <td><strong>Intermediário</strong></td>
+                  <td>Mensal ou anual</td>
+                  <td>KN512 + protótipos selecionados</td>
+                  <td>Parcial</td>
+                  <td>Sim</td>
+                  <td>Não</td>
+                  <td>Automática / manual</td>
+                </tr>
+                <tr>
+                  <td><strong>Avançado</strong></td>
+                  <td>Anual ou royalties</td>
+                  <td>KN512 + ecossistema completo</td>
+                  <td>Todos os 7</td>
+                  <td>Sim</td>
+                  <td>Futuro (enterprise)</td>
+                  <td>Manual / contrato</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -764,7 +1233,6 @@
               <h3>Ordem Clara v2.47 — KN512</h3>
               <p>Arquivo único offline-first sem servidor, com voz, rotas, memória local da empresa em JSON, aprendizado local e modo híbrido BYOK opcional.</p>
             </div>
-            <!-- Ajuste o href abaixo caso hospede o arquivo em outro caminho ou URL -->
             <a href="ordem-clara-v2.47.html" target="_blank" rel="noopener noreferrer">Abrir Protótipo 07 (v2.47)</a>
           </article>
         </div>
@@ -773,9 +1241,9 @@
 
     <section id="precificacao">
       <div class="container">
-        <h2>Precificação e Condições Comerciais (Modelo NDA)</h2>
+        <h2>Precificação, Planos e Condições Comerciais (Modelo NDA)</h2>
         <p class="section-lead">
-          Por se tratar de propriedade intelectual proprietária sob segredo industrial, <strong>toda a precificação, tabelas de royalties e propostas comerciais são fornecidas exclusivamente mediante assinatura prévia de NDA</strong> (Acordo de Confidencialidade mútuo).
+          O fluxo comercial inicia com <strong>7 dias de avaliação (trial)</strong> do KN512 puro, seguido pelos planos <strong>Básico</strong>, <strong>Intermediário</strong> e <strong>Avançado (anual ou royalties)</strong>. Toda tabela de preços e proposta formal são fornecidas mediante <strong>NDA</strong>.
         </p>
 
         <div class="info-banner" role="note">
@@ -787,42 +1255,42 @@
           <article class="card">
             <div>
               <span class="tag-nda">Modalidade 01 · Avaliação</span>
-              <h3>Licença Piloto (7 a 14 dias)</h3>
-              <div class="price-value">Sob consulta via NDA</div>
-              <p>Ambiente controlado para validação técnica e prova de conceito (PoC) do motor KN512 ou do Ordem Clara em caso de uso real.</p>
+              <h3>Trial (7 Dias) &amp; Básico Mensal</h3>
+              <div class="price-value">7 dias trial · Sob consulta via NDA</div>
+              <p>Avaliação inicial do KN512 puro por 7 dias e transição para o plano Básico mensal com voz e acesso inicial.</p>
             </div>
             <ul>
-              <li>Acesso temporário delimitado por escopo</li>
-              <li>Documentação executiva pré-NDA e adendo técnico pós-NDA</li>
-              <li>Reversão automática ao final do período piloto</li>
+              <li>Trial automático no 1º uso com preservação de memória</li>
+              <li>Bloqueio de recursos pagos no 8º dia sem perda de dados</li>
+              <li>Adendo técnico e proposta comercial sob NDA</li>
             </ul>
           </article>
 
           <article class="card">
             <div>
               <span class="tag-nda">Modalidade 02 · Comercial</span>
-              <h3>Licenciamento Híbrido / OEM</h3>
+              <h3>Intermediário (Mensal ou Anual)</h3>
               <div class="price-value">Sob consulta via NDA</div>
-              <p>Integração embarcada ou corporativa combinando taxa inicial de licenciamento/implantação com royalties recorrentes sobre uso ou volume.</p>
+              <p>Combina o núcleo KN512 com protótipos selecionados (P1–P7) e voz ativa para operação corporativa.</p>
             </div>
             <ul>
-              <li>Licença não exclusiva ou exclusiva por vertical</li>
-              <li>Embarque local (offline-first) sem exposição do código-fonte</li>
+              <li>Seleção parcial de protótipos com namespace isolado</li>
+              <li>Upgrade imediato sem perda de memória local</li>
               <li>Contrato direto com a titular de PI (Pessoa Física / CPF)</li>
             </ul>
           </article>
 
           <article class="card">
             <div>
-              <span class="tag-nda">Modalidade 03 · Sob Medida</span>
-              <h3>Adaptação &amp; White-Label</h3>
+              <span class="tag-nda">Modalidade 03 · Ecossistema</span>
+              <h3>Avançado (Anual ou Royalties)</h3>
               <div class="price-value">Sob consulta via NDA</div>
-              <p>Customização arquitetural da interface assistiva Ordem Clara ou dos módulos KN512 para parceiros corporativos e institucionais.</p>
+              <p>Acesso ao ecossistema completo KN512 + todos os 7 protótipos, com previsão de canal de câmera enterprise sob contrato.</p>
             </div>
             <ul>
-              <li>Adaptação para acessibilidade corporativa e hardware dedicado</li>
-              <li>Acompanhamento arquitetural e integração via biblioteca/API</li>
-              <li>Cláusulas estritas de confidencialidade e uso civil</li>
+              <li>Todos os 7 protótipos (P1–P7) e liberação por contrato</li>
+              <li>Suporte arquitetural e cláusulas de confidencialidade</li>
+              <li>Uso estritamente civil, industrial, científico ou assistivo</li>
             </ul>
           </article>
         </div>
@@ -931,14 +1399,14 @@
             <select id="interesse" name="interesse">
               <option value="KN512 — Edge AI &amp; Indústria (sob NDA)">KN512 — Edge AI, Indústria &amp; IoT (sob NDA)</option>
               <option value="Ordem Clara — Tecnologia Assistiva (sob NDA)">Ordem Clara — Acessibilidade &amp; Tecnologia Assistiva (sob NDA)</option>
-              <option value="Licença Piloto 7–14 dias (sob NDA)">Licença Piloto 7–14 dias (sob NDA)</option>
-              <option value="Licenciamento Híbrido / OEM / White-Label">Licenciamento Híbrido / OEM / White-Label</option>
+              <option value="Trial 7 dias / Plano Básico ou Intermediário (sob NDA)">Trial 7 dias / Plano Básico ou Intermediário (sob NDA)</option>
+              <option value="Plano Avançado (Anual ou Royalties / NDA)">Plano Avançado (Anual ou Royalties / NDA)</option>
               <option value="Pesquisa &amp; Open Innovation">Pesquisa &amp; Open Innovation</option>
             </select>
           </div>
           <div>
             <label for="mensagem">Escopo da Aplicação</label>
-            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva o cenário de uso, volume estimado ou interesse em licença piloto / NDA."></textarea>
+            <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva o cenário de uso, volume estimado ou interesse em trial / plano / NDA."></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Preparar Solicitação por E-mail</button>
           <div id="formStatus" class="form-status" aria-live="polite"></div>
@@ -955,6 +1423,124 @@
   </footer>
 
   <script>
+    const kn512Steps = [
+      {
+        title: "Etapa 1 de 6 · L1 Interface",
+        desc: "Entrada do usuário (texto ou voz): o usuário digita ou fala; a voz é transcrita para texto, e se o microfone falhar, o campo de texto assume.",
+        entrada: 'Fala: "Mostrar status do protótipo 3"',
+        saida: "{ canal: 'voz', conteudo: 'mostrar status do protótipo 3', ts }"
+      },
+      {
+        title: "Etapa 2 de 6 · L3 Memória Local",
+        desc: "Leitura da memória local após checagem rápida da Camada de Acesso: recupera histórico relevante, configurações e estado ativo.",
+        entrada: "{ chave: 'kn512.mem.*', prototipo: 'P3' }",
+        saida: "{ contexto_carregado: true, historico_ok: true }"
+      },
+      {
+        title: "Etapa 3 de 6 · L2 Núcleo KN512",
+        desc: "Processamento local e preditivo: organiza entrada atual + memória + estado e gera resposta consistente sem depender de nuvem.",
+        entrada: "Intenção + contexto local + regras de consistência",
+        saida: "{ resposta: 'Protótipo 3 em estado operacional local', fallback: false }"
+      },
+      {
+        title: "Etapa 4 de 6 · L3 Memória Local",
+        desc: "Atualização da memória local: persiste o novo turno nas partições autorizadas respeitando as regras de escrita de cada camada.",
+        entrada: "Registro do turno atual + metadados de sessão",
+        saida: "{ gravado_em: 'kn512.mem.*', sessao: 'kn512.ses.*' }"
+      },
+      {
+        title: "Etapa 5 de 6 · L1 Interface",
+        desc: "Saída por voz e tela: exibe a resposta na interface e aciona a síntese de voz conforme velocidade e preferência do usuário.",
+        entrada: "Resposta estruturada + preferência de voz (kn512.cfg.*)",
+        saida: "{ tela: 'atualizada', voz: 'executada' }"
+      },
+      {
+        title: "Etapa 6 de 6 · L4 Acesso & Licenciamento",
+        desc: "Verificação de permissão / plano: valida trial de 7 dias, plano ativo e escopo do protótipo (P1–P7) registrando auditoria.",
+        entrada: "{ licenca: 'kn512.lic.*', recurso: 'P3' }",
+        saida: "{ autorizado: true, auditoria: 'registrada' }"
+      }
+    ];
+
+    let currentStepIdx = 0;
+
+    function switchTab(tabKey) {
+      const keys = ["camadas", "fluxo", "extensoes", "checklist"];
+      keys.forEach((k) => {
+        const btn = document.getElementById("tab-" + k);
+        const panel = document.getElementById("panel-" + k);
+        const active = k === tabKey;
+        if (btn) btn.setAttribute("aria-selected", active ? "true" : "false");
+        if (panel) panel.classList.toggle("active", active);
+      });
+    }
+
+    function selectStep(idx) {
+      currentStepIdx = idx;
+      const buttons = document.querySelectorAll("#stepButtons .step-btn");
+      buttons.forEach((b, i) => b.classList.toggle("active", i === idx));
+
+      const s = kn512Steps[idx];
+      const box = document.getElementById("stepDetailBox");
+      if (box && s) {
+        box.innerHTML =
+          '<div class="layer-code">' + s.title + "</div>" +
+          '<p style="color:var(--muted); margin-top:6px;">' + s.desc + "</p>" +
+          '<div class="io-box">ENTRADA\n' + s.entrada + "\n\nSAÍDA\n" + s.saida + "</div>";
+      }
+    }
+
+    function prevStep() {
+      selectStep((currentStepIdx - 1 + kn512Steps.length) % kn512Steps.length);
+    }
+
+    function nextStep() {
+      selectStep((currentStepIdx + 1) % kn512Steps.length);
+    }
+
+    const STORAGE_KEY = "silvatech_kn512_checklist_v1";
+
+    function updateChecklist() {
+      const boxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+      const state = {};
+      let checkedCount = 0;
+      boxes.forEach((cb) => {
+        const key = cb.getAttribute("data-chk");
+        state[key] = cb.checked;
+        if (cb.checked) checkedCount++;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      const total = boxes.length || 1;
+      const pct = Math.round((checkedCount / total) * 100);
+      const summary = document.getElementById("checklistSummary");
+      if (summary) summary.textContent = checkedCount + " / " + total + " itens (" + pct + "%)";
+    }
+
+    function loadChecklist() {
+      const boxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const state = JSON.parse(raw);
+          boxes.forEach((cb) => {
+            const key = cb.getAttribute("data-chk");
+            if (Object.prototype.hasOwnProperty.call(state, key)) {
+              cb.checked = Boolean(state[key]);
+            }
+          });
+        }
+      } catch (e) {}
+      updateChecklist();
+    }
+
+    function resetChecklist() {
+      const boxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+      boxes.forEach((cb) => { cb.checked = false; });
+      updateChecklist();
+    }
+
     function enviarContato(event) {
       event.preventDefault();
       var nome = document.getElementById("nome").value.trim();
@@ -974,6 +1560,9 @@
       statusEl.textContent = "Abrindo seu cliente de e-mail para silvatechsystems@gmail.com...";
       window.location.href = "mailto:silvatechsystems@gmail.com?subject=" + assunto + "&body=" + corpo;
     }
+
+    selectStep(0);
+    loadChecklist();
   </script>
 </body>
 </html>
